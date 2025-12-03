@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+option csharp_namespace = "Mocan_Melisa_Master_gRPCService";
+
+package greet;
+
+// The greeting service definition.
+service Greeter {
+ rpc SendStatus (SRequest) returns (SResponse);
+}
+// Status request
+message SRequest {
+ int32 no = 1;
+}
+// Status response
+message SResponse {
+ repeated StatusInfo StatusInfo = 1;
+}
+// Status
+message StatusInfo {
+ string author = 1;
+ string description = 2;
+}
